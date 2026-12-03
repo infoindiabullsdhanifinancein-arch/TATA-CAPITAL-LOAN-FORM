@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tata Capital Limited – Personal Loan Application &amp; EMI Calculator</title>
+<style>
+:root{
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --tx:#1d2733;
+  --mu:#5d6876;
+  --bd:#d6dce3;
+  --bl:#0046ad;
+  --bl2:#ffffff;
+  --yl:#c7d400;
+  --sh:#eef4fb;
+  --gr:#128c4a;
+  --inp:#ffffff;
+  --subbg:#f8fafc;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html.dark{
+  --bg:#0b1120;
+  --card:#111827;
+  --tx:#f1f5f9;
+  --mu:#94a3b8;
+  --bd:#263244;
+  --bl:#2563eb;
+  --bl2:#ffffff;
+  --yl:#c7d400;
+  --sh:#172554;
+  --gr:#16a34a;
+  --inp:#1e293b;
+  --subbg:#162033;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;transition:background .2s,color .2s}
+
+.tb{background:#003380;color:#fff;text-align:center;font-size:.76rem;padding:6px 8px;letter-spacing:.02em}
+.tb a{color:#fff;font-weight:700;text-decoration:none}
+.lgs-wrap{display:none}.lg-on .lgs-wrap{display:inline}
+.lgs{width:auto;padding:2px 6px;font-size:.76rem;border-radius:4px;background:#fff;color:#1d2733;border:1px solid #cfd8e3}
+
+.hd{background:var(--bl);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.16)}
+.hd-in{max-width:560px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hd-left{display:flex;align-items:center;gap:10px}
+.menu-btn{background:transparent;border:0;color:#fff;font-size:1.35rem;line-height:1;padding:4px 6px;cursor:pointer}
+.logo-box{display:inline-flex;flex-direction:column;align-items:flex-start;text-decoration:none}
+.logo-txt{font-family:"Arial Black","Segoe UI",sans-serif;font-weight:900;font-size:1.12rem;letter-spacing:.03em;color:#fff;line-height:1.05}
+.logo-txt span{font-weight:600;letter-spacing:.02em}
+.logo-bar{width:100%;height:4px;background:var(--yl);margin-top:3px}
+.hd-icons{display:flex;align-items:center;gap:6px}
+.hd-ic{width:31px;height:31px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.82rem;border:0;cursor:pointer;text-decoration:none}
+.dm-btn{padding:5px 9px;border-radius:20px;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35);font-size:.72rem;font-weight:700;cursor:pointer;white-space:nowrap}
+
+.menu-wrap{position:relative}
+.dots-menu{
+  position:fixed;top:92px;right:12px;z-index:45;width:255px;
+  background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:12px;
+  box-shadow:0 14px 34px rgba(0,0,0,.25);display:none;overflow:hidden;
+}
+.dots-menu.open{display:block}
+.dm-item{
+  width:100%;background:transparent;border:0;border-bottom:1px solid var(--bd);
+  padding:11px 14px;text-align:left;font:600 .82rem/1.3 inherit;color:var(--tx);
+  display:flex;align-items:center;justify-content:space-between;cursor:pointer;
+}
+.dm-item:last-child{border-bottom:0}
+.dm-item:hover{background:var(--sh)}
+
+.modal-bg{
+  position:fixed;inset:0;z-index:55;background:rgba(10,18,32,.62);
+  display:none;align-items:center;justify-content:center;padding:14px;
+}
+.modal-bg.open{display:flex}
+.modal-card{
+  width:100%;max-width:520px;max-height:85vh;overflow:auto;
+  background:var(--card);color:var(--tx);border:1px solid var(--bd);
+  border-radius:12px;padding:18px 16px;box-shadow:0 18px 40px rgba(0,0,0,.35);
+}
+.modal-top{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--bl);padding-bottom:8px;margin-bottom:12px}
+.modal-top h3{margin:0;font-size:1rem;color:var(--bl)}
+html.dark .modal-top h3{color:#60a5fa}
+.modal-close{background:var(--subbg);border:1px solid var(--bd);color:var(--tx);border-radius:6px;padding:4px 10px;font-weight:700;cursor:pointer}
+.info-kv{width:100%;border-collapse:collapse;font-size:.78rem;margin:8px 0 12px}
+.info-kv td{border:1px solid var(--bd);padding:7px 8px;vertical-align:top}
+.info-kv td:first-child{background:var(--subbg);color:var(--mu);font-weight:700;width:38%}
+
+.ov-bar{background:var(--card);border-bottom:1px solid var(--bd);box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.ov-in{max-width:560px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;color:var(--bl);font-weight:700;font-size:.92rem}
+html.dark .ov-in{color:#60a5fa}
+.ov-drawer{max-width:560px;margin:0 auto;padding:0 16px 14px;display:none;background:var(--card);border-bottom:1px solid var(--bd)}
+.ov-drawer.open{display:block}
+
+.roadmap{position:relative;padding:6px 4px}
+.rm-item{display:flex;align-items:flex-start;gap:14px;position:relative;padding-bottom:18px}
+.rm-item:last-child{padding-bottom:4px}
+.rm-item:not(:last-child)::before{content:"";position:absolute;left:15px;top:32px;bottom:0;width:2px;background:var(--gr)}
+.rm-chk{width:32px;height:32px;border-radius:50%;background:var(--gr);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.9rem;flex:0 0 auto;box-shadow:0 2px 6px rgba(18,140,74,.28)}
+.rm-txt small{display:block;color:var(--bl);font-weight:700;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+html.dark .rm-txt small{color:#60a5fa}
+.rm-txt b{display:block;color:var(--tx);font-size:.95rem;font-weight:700;line-height:1.3}
+
+.wrap{max-width:560px;margin:0 auto;padding:0 12px 96px}
+.step-bar{display:flex;gap:4px;padding:10px 0 4px}
+.step-pill{flex:1;text-align:center;padding:6px 2px;border-radius:6px;background:var(--bd);color:var(--mu);font-size:.62rem;font-weight:700;cursor:pointer;border:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.step-pill.active{background:var(--bl);color:#fff}
+.step-pill.done{background:var(--sh);color:var(--bl)}
+html.dark .step-pill.done{color:#93c5fd}
+.page-step{display:none;animation:fadeIn .22s ease}
+.page-step.active{display:block}
+@keyframes fadeIn{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+.hero{
+  margin-top:8px;border-radius:10px;padding:20px 18px 54px;color:#fff;position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 86% 35%, rgba(199,212,0,.92) 0 18px, transparent 19px),
+    linear-gradient(135deg, transparent 62%, var(--yl) 62.2% 68%, transparent 68.2%),
+    linear-gradient(120deg, #1aa3e8 0%, #0d74d1 55%, #0046ad 100%);
+}
+.hero h1{margin:0 0 12px;font-size:1.55rem;font-weight:500;text-align:center;letter-spacing:.01em}
+.hero ul{margin:0;padding-left:18px;font-size:.88rem;line-height:1.7}
+.hero li{margin-bottom:4px}
+.rating{margin-top:10px;font-size:.82rem;font-weight:600;display:flex;align-items:center;gap:6px}
+.stars{color:#fbbf24;letter-spacing:1px}
+
+.emi-card,.step-card{
+  background:var(--card);border-radius:12px;padding:20px 16px 18px;margin-top:12px;
+  box-shadow:0 8px 24px rgba(15,35,70,.08);border:1px solid var(--bd);
+}
+.emi-card{margin:-36px 4px 14px;position:relative;z-index:2}
+.emi-card h2,.step-card h2{margin:0 0 6px;font-size:1.22rem;font-weight:700;color:var(--tx)}
+.step-sub{margin:0 0 14px;font-size:.82rem;color:var(--mu)}
+
+.field-lbl{display:block;font-size:.82rem;font-weight:600;color:var(--tx);margin:12px 0 6px}
+.input-box{display:flex;align-items:center;border:1px solid var(--bd);border-radius:8px;background:var(--inp);overflow:hidden}
+.prefix,.suffix{padding:10px 12px;background:var(--subbg);color:var(--mu);font-weight:700;font-size:.92rem}
+.prefix{border-right:1px solid var(--bd)}
+.suffix{border-left:1px solid var(--bd)}
+.input-box input{flex:1;border:0;outline:none;padding:10px 12px;font-size:1rem;font-weight:700;color:var(--tx);text-align:center;background:var(--inp)}
+.tenure-row{display:flex;align-items:center;gap:8px}
+.tenure-row .input-box{flex:1}
+.ym-toggle{display:inline-flex;border:1px solid var(--bl);border-radius:8px;overflow:hidden}
+.ym-btn{border:0;padding:10px 14px;font-weight:700;font-size:.82rem;cursor:pointer;background:var(--card);color:var(--bl)}
+html.dark .ym-btn{color:#93c5fd}
+.ym-btn.on{background:var(--bl);color:#fff!important}
+
+.emi-result-box{margin-top:16px;background:var(--subbg);border:1px solid var(--bd);border-radius:10px;padding:14px 12px;text-align:center}
+.emi-result-box small{display:block;color:var(--mu);font-size:.82rem;margin-bottom:4px}
+.emi-result-box b{font-size:1.45rem;color:var(--tx);font-weight:700}
+.rate-pill{display:inline-block;background:#dcfce7;color:#15803d;font-weight:700;font-size:.72rem;padding:3px 9px;border-radius:20px;margin-top:6px}
+.sub-meta{display:flex;justify-content:space-between;font-size:.76rem;color:var(--mu);margin-top:10px;padding-top:8px;border-top:1px dashed var(--bd)}
+
+.am-wrap{margin-top:12px;border:1px solid var(--bd);border-radius:8px;overflow:hidden}
+.am-toggle{width:100%;background:var(--sh);color:var(--bl);border:0;padding:9px 12px;font-weight:700;font-size:.78rem;text-align:left;cursor:pointer;display:flex;justify-content:space-between}
+html.dark .am-toggle{color:#93c5fd}
+.am-scroll{max-height:190px;overflow:auto;display:none}
+.am-scroll.open{display:block}
+table.sl{width:100%;border-collapse:collapse;font-size:.74rem}
+table.sl th,table.sl td{border-bottom:1px solid var(--bd);padding:6px 8px;text-align:right}
+table.sl th:first-child,table.sl td:first-child{text-align:center}
+table.sl th{background:var(--subbg);color:var(--bl);position:sticky;top:0}
+html.dark table.sl th{color:#93c5fd}
+
+.ben-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.ben-card{background:var(--card);border:1px solid var(--bd);border-radius:9px;padding:10px}
+.ben-card b{display:block;font-size:.8rem;color:var(--bl);margin-bottom:2px}
+html.dark .ben-card b{color:#60a5fa}
+.ben-card span{font-size:.72rem;color:var(--mu);line-height:1.35;display:block}
+
+.emp-list{display:flex;flex-direction:column;gap:12px;margin:14px 0}
+.emp-opt{display:flex;align-items:center;gap:14px;padding:15px 14px;border:2px solid var(--bd);border-radius:10px;background:var(--card);cursor:pointer;transition:all .15s ease}
+.emp-opt:hover{border-color:#60a5fa}
+.emp-opt.selected{border-color:var(--bl);background:var(--sh)}
+.emp-icon{width:44px;height:44px;border-radius:10px;background:#dbeafe;color:var(--bl);display:flex;align-items:center;justify-content:center;font-size:1.35rem;flex:0 0 auto}
+.emp-opt.selected .emp-icon{background:var(--bl);color:#fff}
+.emp-info{flex:1}
+.emp-info b{display:block;font-size:.98rem;color:var(--tx);margin-bottom:2px}
+.emp-info span{display:block;font-size:.76rem;color:var(--mu)}
+.emp-radio{width:20px;height:20px;border-radius:50%;border:2px solid var(--mu);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.emp-opt.selected .emp-radio{border-color:var(--bl)}
+.emp-opt.selected .emp-radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--bl)}
+
+.mob-box{display:flex;align-items:center;border:1.5px solid var(--bd);border-radius:9px;background:var(--inp);overflow:hidden}
+.mob-box:focus-within{border-color:var(--bl);box-shadow:0 0 0 3px rgba(0,70,173,.15)}
+.mob-cc{padding:12px;background:var(--subbg);font-weight:700;color:var(--tx);border-right:1px solid var(--bd)}
+.mob-box input{flex:1;border:0;outline:none;padding:12px;font-size:1.05rem;font-weight:700;letter-spacing:.06em;color:var(--tx);background:var(--inp)}
+.otp-panel{display:none;margin-top:16px;padding-top:16px;border-top:1px dashed var(--bd)}
+.otp-digits{display:flex;gap:8px;justify-content:space-between;margin:10px 0 12px}
+.otp-digits input{width:100%;max-width:46px;height:48px;text-align:center;font-size:1.2rem;font-weight:700;border:1.5px solid var(--bd);border-radius:8px;outline:none;background:var(--inp);color:var(--tx)}
+.otp-digits input:focus{border-color:var(--bl)}
+.otp-hint{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:9px 12px;border-radius:8px;font-size:.78rem;margin-bottom:10px}
+
+.pan-box{display:flex;align-items:center;border:1.5px solid var(--bd);border-radius:9px;background:var(--inp);overflow:hidden}
+.pan-tag{padding:12px;background:var(--subbg);font-weight:800;font-size:.82rem;color:var(--bl);border-right:1px solid var(--bd);letter-spacing:.04em}
+html.dark .pan-tag{color:#60a5fa}
+.pan-box input{flex:1;border:0;outline:none;padding:12px;font-size:1.1rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--tx);background:var(--inp)}
+.info-note{background:var(--subbg);border-left:4px solid var(--bl);padding:10px 12px;border-radius:6px;font-size:.76rem;color:var(--mu);margin-top:12px}
+
+.err-msg{color:#ef4444;font-size:.78rem;font-weight:600;margin-top:6px;display:none}
+.badge-pill{display:inline-block;background:var(--sh);color:var(--bl);font-weight:700;font-size:.74rem;padding:4px 10px;border-radius:20px;margin-bottom:10px}
+html.dark .badge-pill{color:#93c5fd}
+
+.btn-primary{display:block;width:100%;padding:14px 16px;border:0;border-radius:8px;background:var(--bl);color:#fff;font:700 .98rem/1.2 inherit;text-align:center;text-decoration:none;cursor:pointer;margin-top:12px}
+.btn-wa{background:var(--gr)}
+.btn-outline{display:block;width:100%;padding:11px 16px;border-radius:8px;background:var(--card);color:var(--bl);border:1px solid var(--bl);font:700 .88rem/1.2 inherit;text-align:center;text-decoration:none;cursor:pointer;margin-top:8px}
+html.dark .btn-outline{color:#93c5fd;border-color:#60a5fa}
+
+.sec-box{border:1px solid var(--bd);border-radius:10px;background:var(--card);margin:14px 0;overflow:hidden}
+.sec-hd{background:var(--sh);color:var(--bl);padding:9px 12px;font-weight:800;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:8px}
+html.dark .sec-hd{color:#93c5fd}
+.sec-hd span{width:20px;height:20px;border-radius:50%;background:var(--gr);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.7rem}
+.sec-in{padding:10px 12px 14px}
+label.fl{display:block;font-size:.78rem;color:var(--mu);margin:10px 0 4px}
+label.fl b{color:#ef4444}
+input.fi,select.fi,textarea.fi{width:100%;padding:10px;border:1px solid var(--bd);border-radius:7px;font:inherit;color:var(--tx);background:var(--inp)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f1{grid-column:1/-1}
+.radio-row{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:4px}
+.radio-row label{display:inline-flex;align-items:center;gap:6px;font-size:.86rem;color:var(--tx);cursor:pointer}
+.radio-row input{width:auto;margin:0}
+.pv img{height:66px;border:1px solid var(--bd);border-radius:6px;margin:6px 6px 0 0}
+
+.ins-box{
+  background:var(--subbg);border:1px solid var(--bd);border-left:4px solid var(--bl);
+  border-radius:8px;padding:10px 12px;margin-top:10px;font-size:.76rem;
+}
+.ins-box h4{margin:0 0 5px;font-size:.8rem;color:var(--bl)}
+html.dark .ins-box h4{color:#60a5fa}
+
+table.ck{border-collapse:collapse;width:100%;font-size:.72rem;margin-top:6px}
+.ck th,.ck td{border:1px solid var(--bd);padding:6px 7px;vertical-align:top;text-align:left}
+.ck td:first-child{background:var(--subbg);font-weight:700;color:var(--tx)}
+.ck th{background:var(--bl);color:#fff}
+
+.tc{font-size:.75rem;line-height:1.55;color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:10px 12px;margin:10px 0;background:var(--subbg);max-height:260px;overflow:auto}
+.tc h4{margin:8px 0 4px;font-size:.78rem;color:var(--bl);text-transform:uppercase}
+.tc h4:first-child{margin-top:0}
+html.dark .tc h4{color:#60a5fa}
+.tc ol,.tc ul{margin:4px 0;padding-left:18px}
+.tc li{margin-bottom:4px}
+
+.review-tbl{width:100%;border-collapse:collapse;font-size:.8rem;margin:10px 0}
+.review-tbl td{border:1px solid var(--bd);padding:7px 9px}
+.review-tbl td:first-child{background:var(--subbg);color:var(--mu);font-weight:600;width:42%}
+.review-tbl td:last-child{font-weight:700;color:var(--tx)}
+.wa-notice{background:#ecfdf5;border:1px solid #86efac;border-left:4px solid var(--gr);padding:12px;border-radius:8px;font-size:.82rem;color:#065f46;margin:12px 0}
+
+.fab-acc{position:fixed;left:12px;bottom:54px;z-index:25;width:42px;height:42px;border-radius:50%;background:var(--bl);color:var(--yl);border:2px solid #fff;font-size:1.25rem;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.22);cursor:pointer}
+.fab-chat{position:fixed;right:12px;bottom:54px;z-index:25;background:#ec4899;color:#fff;border:0;border-radius:10px 10px 0 10px;padding:9px 14px;font-weight:700;font-size:.82rem;box-shadow:0 4px 12px rgba(0,0,0,.22);cursor:pointer}
+.chat-box{position:fixed;right:12px;bottom:102px;z-index:35;width:295px;background:var(--card);border:1px solid var(--bd);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.25);display:none;overflow:hidden}
+.chat-box.open{display:block}
+.chat-hd{background:var(--bl);color:#fff;padding:10px 12px;font-weight:700;font-size:.84rem;display:flex;justify-content:space-between;align-items:center}
+.chat-body{padding:10px;font-size:.78rem;max-height:190px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.chat-msg{background:var(--sh);color:var(--tx);padding:8px 10px;border-radius:8px;line-height:1.4}
+.chat-ft{padding:8px;border-top:1px solid var(--bd);display:flex;gap:6px}
+.chat-ft input{flex:1;padding:7px 9px;border:1px solid var(--bd);border-radius:6px;background:var(--inp);color:var(--tx);font-size:.78rem}
+.chat-ft button{background:var(--gr);color:#fff;border:0;border-radius:6px;padding:7px 10px;font-weight:700;font-size:.76rem;cursor:pointer}
+
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:22;background:var(--bl);color:#fff;text-align:center;padding:12px;font-weight:700;font-size:.95rem;border:0;width:100%;cursor:pointer;box-shadow:0 -3px 10px rgba(0,0,0,.15)}
+
+.fo{background:var(--card);border-top:3px solid var(--bl);padding:16px 14px 72px;margin-top:16px;font-size:.76rem;color:var(--mu)}
+.fo strong{color:var(--tx)}
+
+#gt{display:none}.goog-te-banner-frame,.skiptranslate iframe{display:none!important}body{top:0!important;position:static!important}
+.goog-text-highlight{background:none!important;box-shadow:none!important}#goog-gt-tt{display:none!important}
+#lgn{position:fixed;left:0;right:0;bottom:44px;z-index:60;background:var(--card);border-top:2px solid var(--bl);padding:10px;gap:10px;align-items:center;justify-content:center;display:none;box-shadow:0 -4px 12px rgba(0,0,0,.12)}
+</style>
+
+<script>
+window.APP_CONFIG = {
+  ADMIN_WHATSAPP: '918351926350',
+  AUTO_OPEN_WHATSAPP_ON_SUBMIT: true,
+  COMPANY_NAME: 'Tata Capital Limited',
+  CIN: 'U65990MH1991PLC060670',
+  HEAD_OFFICE: '11th Floor, Tower A, Peninsula Business Park, Ganpatrao Kadam Marg, Lower Parel, Mumbai - 400013, Maharashtra, India',
+  RETAIL_HELPLINE: '1860 267 6060',
+  CORPORATE_HELPLINE: '1860 210 7477',
+  MOTOR_HELPLINE: '1800 209 0188',
+  MICRO_HELPLINE: '1800 209 9809',
+  RETAIL_EMAIL: 'customercare@tatacapital.com',
+  HOUSING_EMAIL: 'customercare.housing@tatacapital.com',
+  CORPORATE_EMAIL: 'contactcommercialfinance@tatacapital.com',
+  INVESTOR_EMAIL: 'investors@tatacapital.com',
+  GRO_EMAIL: 'SeniorCRORetail@tatacapital.com',
+  WEBSITE: 'https://www.tatacapital.com'
+};
+</script>
+<script>
+(function(){
+var LG={en:'English',hi:'हिन्दी',mr:'मराठी',gu:'ગુજરાતી',ml:'മലയാളം',ta:'தமிழ்',te:'తెలుగు',kn:'ಕನ್ನಡ',bn:'বাংলা',pa:'ਪੰਜਾਬੀ',or:'ଓଡ଼ିଆ',as:'অসমীয়া',ur:'اردو'};
+var ST={kerala:'ml',tamil:'ta',karnataka:'kn',andhra:'te',telangana:'te',maharashtra:'mr',gujarat:'gu',bengal:'bn',punjab:'pa',odisha:'or',orissa:'or',assam:'as','uttar pradesh':'hi',bihar:'hi',rajasthan:'hi','madhya pradesh':'hi',delhi:'hi',haryana:'hi',jharkhand:'hi',chhattisgarh:'hi',uttarakhand:'hi',himachal:'hi'};
+var cur='en',ready=false,asked={};
+function sels(){return document.querySelectorAll('.lgs');}
+function setLang(c){var cb=document.querySelector('select.goog-te-combo');if(!cb)return;cur=c;[].forEach.call(sels(),function(s){s.value=c;});cb.value=c;cb.dispatchEvent(new Event('change'));}
+function fill(){[].forEach.call(sels(),function(s){s.innerHTML=Object.keys(LG).map(function(k){return '<option value="'+k+'">'+LG[k]+'</option>';}).join('');s.value=cur;s.addEventListener('change',function(){setLang(this.value);});});}
+window.gtInit=function(){
+ try{new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:Object.keys(LG).join(','),autoDisplay:false},'gt');}catch(e){return;}
+ var n=0,iv=setInterval(function(){var cb=document.querySelector('select.goog-te-combo');if(cb||++n>40){clearInterval(iv);if(cb){ready=true;document.documentElement.className+=' lg-on';var nl=(navigator.languages||[navigator.language||'en']).map(function(x){return String(x).slice(0,2).toLowerCase();}).filter(function(x){return LG[x];})[0];if(nl&&nl!=='en')setLang(nl);}}},250);
+};
+window.langSuggest=function(st){
+ if(!ready)return;st=String(st||'').toLowerCase();var c=null;Object.keys(ST).forEach(function(k){if(!c&&st.indexOf(k)>-1)c=ST[k];});
+ if(!c||c===cur||asked[c])return;asked[c]=1;var b=document.getElementById('lgn');
+ b.innerHTML='<span>🌐</span><button type="button" id="lgy" style="padding:8px 14px;border:0;border-radius:6px;background:#0046ad;color:#fff;font:inherit;font-weight:700">'+LG[c]+'</button><button type="button" id="lgx" style="padding:8px 12px;border:1px solid #ccd;border-radius:6px;background:#fff;color:#111;font:inherit">✕</button>';b.style.display='flex';
+ document.getElementById('lgy').onclick=function(){setLang(c);b.style.display='none';};document.getElementById('lgx').onclick=function(){b.style.display='none';};
+};
+document.addEventListener('DOMContentLoaded',fill);
+})();
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=gtInit" async></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+<div id="gt"></div>
+<div id="lgn" class="notranslate" translate="no"></div>
+
+<div class="tb">
+  📞 Call: <a href="tel:+918351926350">8351926350</a> &nbsp;|&nbsp;
+  <a href="https://wa.me/918351926350" target="_blank" rel="noopener">WhatsApp us</a>
+  <span class="lgs-wrap notranslate" translate="no"> &nbsp;|&nbsp; 🌐 <select class="lgs"></select></span>
+</div>
+
+<header class="hd">
+  <div class="hd-in">
+    <div class="hd-left">
+      <button type="button" class="menu-btn" onclick="toggleOverview()" aria-label="Overview">☰</button>
+      <a href="#top" class="logo-box" onclick="goStep(1);return false;">
+        <div class="logo-txt">TATA <span>CAPITAL</span></div>
+        <div class="logo-bar"></div>
+      </a>
+    </div>
+    <div class="hd-icons menu-wrap">
+      <button type="button" class="dm-btn" id="dmBtn" onclick="toggleDarkMode()" title="Eye-Friendly Dark / Light Mode">🌙 Dark</button>
+      <button type="button" class="hd-ic" onclick="openModal('contactModal')" title="Tata Capital Contact &amp; Head Office">📞</button>
+      <button type="button" class="hd-ic" id="dotsBtn" onclick="toggleDotsMenu(event)" title="More Options">⋮</button>
+    </div>
+  </div>
+</header>
+
+<div class="dots-menu" id="dotsMenu">
+  <button type="button" class="dm-item" onclick="openModal('contactModal');closeDotsMenu()"><span>🏢 Contact &amp; Head Office</span><span>→</span></button>
+  <button type="button" class="dm-item" onclick="openModal('benefitsModal');closeDotsMenu()"><span>⭐ Loan Benefits &amp; Features</span><span>→</span></button>
+  <button type="button" class="dm-item" onclick="openModal('insuranceModal');closeDotsMenu()"><span>🛡️ Loan &amp; Insurance Cover</span><span>→</span></button>
+  <button type="button" class="dm-item" onclick="openModal('termsModal');closeDotsMenu()"><span>📜 Terms &amp; Conditions</span><span>→</span></button>
+  <button type="button" class="dm-item" onclick="goStep(1);closeDotsMenu()"><span>🧮 EMI Calculator (6.99%)</span><span>→</span></button>
+  <button type="button" class="dm-item" onclick="goStep(5);closeDotsMenu()"><span>📝 Application Form</span><span>→</span></button>
+</div>
+
+<div class="modal-bg" id="contactModal" onclick="if(event.target===this)closeModal('contactModal')">
+  <div class="modal-card">
+    <div class="modal-top">
+      <h3>Tata Capital Limited – Contact &amp; Head Office</h3>
+      <button type="button" class="modal-close" onclick="closeModal('contactModal')">✕ Close</button>
+    </div>
+    <table class="info-kv">
+      <tr><td>Company Name</td><td>Tata Capital Limited</td></tr>
+      <tr><td>CIN</td><td>U65990MH1991PLC060670</td></tr>
+      <tr><td>Registered &amp; Head Office</td><td>11th Floor, Tower A, Peninsula Business Park, Ganpatrao Kadam Marg, Lower Parel, Mumbai – 400013, Maharashtra, India</td></tr>
+      <tr><td>Branch Office (Lower Parel)</td><td>Unit No 1701 &amp; 1702, 17th Floor, Tower B, Peninsula Business Park, Lower Parel, Mumbai – 400013</td></tr>
+      <tr><td>Retail Loan Care</td><td>1860 267 6060 (Mon–Sat, 9 AM–8 PM)</td></tr>
+      <tr><td>Corporate / Motor / Micro</td><td>Corp: 1860 210 7477 | Motor: 1800 209 0188 | Micro: 1800 209 9809</td></tr>
+      <tr><td>Direct Desk / WhatsApp</td><td>8351926350</td></tr>
+      <tr><td>Official Emails</td><td>Retail: customercare@tatacapital.com<br>Housing: customercare.housing@tatacapital.com<br>Corporate: contactcommercialfinance@tatacapital.com<br>Grievance: SeniorCRORetail@tatacapital.com</td></tr>
+      <tr><td>Website</td><td>https://www.tatacapital.com</td></tr>
+    </table>
+    <div class="g2">
+      <a href="tel:+918351926350" class="btn-primary">📞 Call 8351926350</a>
+      <a href="https://wa.me/918351926350" target="_blank" rel="noopener" class="btn-primary btn-wa">💬 WhatsApp Now</a>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="benefitsModal" onclick="if(event.target===this)closeModal('benefitsModal')">
+  <div class="modal-card">
+    <div class="modal-top">
+      <h3>Tata Capital Personal Loan Benefits</h3>
+      <button type="button" class="modal-close" onclick="closeModal('benefitsModal')">✕ Close</button>
+    </div>
+    <div class="tc" style="max-height:none">
+      <ul>
+        <li><strong>6.99% p.a. Reducing Yearly Interest:</strong> Interest is calculated on the reducing principal balance, helping lower overall interest burden.</li>
+        <li><strong>Loan Up to ₹35 Lakhs*:</strong> Suitable for personal needs, medical expenses, marriage, home renovation, or business requirements.</li>
+        <li><strong>Direct Bank Account Transfer:</strong> Approved loan amount is transferred directly to the applicant's verified bank account.</li>
+        <li><strong>Flexible Tenure &amp; e-Mandate:</strong> Easy repayment tenures with automated monthly EMI collection via e-Mandate / NACH.</li>
+        <li><strong>All-India Language &amp; Dark Mode:</strong> Supports multiple Indian languages and eye-friendly Dark/Light display mode.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="insuranceModal" onclick="if(event.target===this)closeModal('insuranceModal')">
+  <div class="modal-card">
+    <div class="modal-top">
+      <h3>Loan &amp; Insurance Cover Details</h3>
+      <button type="button" class="modal-close" onclick="closeModal('insuranceModal')">✕ Close</button>
+    </div>
+    <div class="tc" style="max-height:none">
+      <h4>Optional Credit &amp; Protection Insurance</h4>
+      <ul>
+        <li><strong>Protection Against Unforeseen Events:</strong> Optional credit shield / life &amp; health insurance cover can help safeguard repayment obligations in case of accidental death, critical illness, or disability as per policy terms.</li>
+        <li><strong>Separate / Clear Disclosure:</strong> Insurance opt-in/opt-out selection, coverage terms, and applicable insurer/policy conditions are kept clearly identifiable from core principal loan terms.</li>
+        <li><strong>Grievance &amp; Ombudsman Escalation:</strong> Unresolved insurance/lending complaints follow Tata Capital Limited's Grievance Redressal Policy, IRDAI / Bima Bharosa / CIO Ombudsman (for insurance), or RBI Integrated Ombudsman / CMS (for regulated lending), as applicable.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="termsModal" onclick="if(event.target===this)closeModal('termsModal')">
+  <div class="modal-card">
+    <div class="modal-top">
+      <h3>Terms &amp; Conditions – Tata Capital Limited</h3>
+      <button type="button" class="modal-close" onclick="closeModal('termsModal')">✕ Close</button>
+    </div>
+    <div class="tc" style="max-height:none">
+      <h4>1. Eligibility &amp; Verification</h4>
+      <ol>
+        <li>Applicant must provide accurate KYC (PAN, Aadhaar), income, address, and bank account details.</li>
+        <li>Loan approval, tenure, and disbursement depend on credit assessment, bureau check, and document verification by Tata Capital Limited.</li>
+      </ol>
+      <h4>2. Interest, Repayment &amp; e-Mandate</h4>
+      <ol>
+        <li>Interest rate is configured at 6.99% p.a. (Reducing Yearly) unless revised/sanctioned otherwise under applicable loan terms.</li>
+        <li>e-Mandate / NACH auto-debit ensures timely EMI recovery; sufficient bank balance on due dates avoids bounce charges.</li>
+      </ol>
+      <h4>3. Communication &amp; Grievance Redressal</h4>
+      <ol>
+        <li>Applicant consents to communication via phone, SMS, or WhatsApp regarding the loan application.</li>
+        <li>Head Office: 11th Floor, Tower A, Peninsula Business Park, Ganpatrao Kadam Marg, Lower Parel, Mumbai – 400013, Maharashtra.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<div class="ov-bar">
+  <div class="ov-in" onclick="toggleOverview()">
+    <span>Overview</span>
+    <span id="ovArrow">⌄</span>
+  </div>
+  <div class="ov-drawer" id="ovDrawer">
+    <div class="roadmap">
+      <div class="rm-item"><div class="rm-chk">✓</div><div class="rm-txt"><small>STEP 1</small><b>Enter Your Basic Details</b></div></div>
+      <div class="rm-item"><div class="rm-chk">✓</div><div class="rm-txt"><small>STEP 2</small><b>Choose Your Loan Amount &amp; Tenure</b></div></div>
+      <div class="rm-item"><div class="rm-chk">✓</div><div class="rm-txt"><small>STEP 3</small><b>Complete Your Personal Details</b></div></div>
+      <div class="rm-item"><div class="rm-chk">✓</div><div class="rm-txt"><small>STEP 4</small><b>Set Up Your e-Mandate</b></div></div>
+      <div class="rm-item"><div class="rm-chk">✓</div><div class="rm-txt"><small>STEP 5</small><b>Review &amp; Confirm Your Application</b></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="step-bar">
+    <button type="button" class="step-pill active" id="pill1" onclick="goStep(1)">1. EMI</button>
+    <button type="button" class="step-pill" id="pill2" onclick="goStep(2)">2. Emp</button>
+    <button type="button" class="step-pill" id="pill3" onclick="goStep(3)">3. OTP</button>
+    <button type="button" class="step-pill" id="pill4" onclick="goStep(4)">4. PAN</button>
+    <button type="button" class="step-pill" id="pill5" onclick="goStep(5)">5. Form</button>
+    <button type="button" class="step-pill" id="pill6" onclick="goStep(6)">6. WhatsApp</button>
+  </div>
+
+  <section class="page-step active" id="step1">
+    <div class="hero">
+      <h1>Personal Loan</h1>
+      <ul>
+        <li>Loan up to ₹35 Lakhs*</li>
+        <li>Interest Rates Starting from 6.99%* p.a. (Reducing Yearly)</li>
+        <li>Instant Loan Disbursal*</li>
+      </ul>
+      <div class="rating">
+        <span class="stars">★★★★★</span>
+        <span>4.9/5 (Instant Quote) &gt;</span>
+      </div>
+    </div>
+
+    <div class="emi-card">
+      <h2>Personal Loan EMI Calculator</h2>
+
+      <label class="field-lbl" for="amtInput">Loan amount</label>
+      <div class="input-box">
+        <span class="prefix">₹</span>
+        <input type="text" id="amtInput" value="1,00,000" inputmode="numeric">
+      </div>
+
+      <label class="field-lbl" for="tenInput">Tenure</label>
+      <div class="tenure-row">
+        <div class="input-box">
+          <input type="number" id="tenInput" value="2" min="1" max="240">
+        </div>
+        <div class="ym-toggle" role="group" aria-label="Tenure Unit">
+          <button type="button" class="ym-btn on" id="btnYr" onclick="setUnit('Yr')">Yr</button>
+          <button type="button" class="ym-btn" id="btnMo" onclick="setUnit('Mo')">Mo</button>
+        </div>
+      </div>
+
+      <label class="field-lbl" for="rateInput">Interest Rates (Reducing Yearly)</label>
+      <div class="input-box">
+        <input type="number" id="rateInput" value="6.99" step="0.01" min="1" max="36">
+        <span class="suffix">%</span>
+      </div>
+
+      <div class="emi-result-box">
+        <small>Monthly EMI</small>
+        <b id="emiOut">₹ 4,477</b>
+        <div><span class="rate-pill">6.99% p.a. Reducing Yearly Interest</span></div>
+        <div class="sub-meta">
+          <span>Total Interest: <b id="intOut">₹ 7,443</b></span>
+          <span>Total Payable: <b id="totOut">₹ 1,07,443</b></span>
+        </div>
+      </div>
+
+      <div class="am-wrap">
+        <button type="button" class="am-toggle" onclick="toggleAmort()">
+          <span>📊 View Reducing EMI Repayment Schedule</span>
+          <span id="amArrow">⌄</span>
+        </button>
+        <div class="am-scroll" id="amScroll">
+          <table class="sl">
+            <thead>
+              <tr>
+                <th>Mo</th>
+                <th>EMI</th>
+                <th>Principal</th>
+                <th>Interest</th>
+                <th>Balance</th>
+              </tr>
+            </thead>
+            <tbody id="amBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" onclick="goStep(2)">Apply for Personal Loan →</button>
+    </div>
+
+    <div class="ben-grid">
+      <div class="ben-card">
+        <b>⚡ Fast Disbursal</b>
+        <span>Direct bank transfer after digital KYC &amp; approval.</span>
+      </div>
+      <div class="ben-card">
+        <b>📉 6.99% Reducing Rate</b>
+        <span>Interest charged only on reducing principal balance.</span>
+      </div>
+      <div class="ben-card">
+        <b>🛡️ Insurance &amp; Protection</b>
+        <span>Optional loan protection &amp; insurance cover details available.</span>
+      </div>
+      <div class="ben-card">
+        <b>🗓️ Flexible Tenure</b>
+        <span>Easy repayment options with e-Mandate support.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-step" id="step2">
+    <div class="step-card">
+      <span class="badge-pill">Loan: <span id="s2LoanTag">₹ 1,00,000 (2 Yr @ 6.99%)</span></span>
+      <h2>Select Your Employment Type</h2>
+      <p class="step-sub">Apna employment category chunein taaki aapko best personal loan offer mil sake.</p>
+
+      <div class="emp-list" role="radiogroup" aria-label="Employment Type">
+        <div class="emp-opt selected" data-val="Salaried" onclick="selectEmp(this)">
+          <div class="emp-icon">💼</div>
+          <div class="emp-info">
+            <b>Salaried</b>
+            <span>Regular monthly salary from a Private, Govt. or MNC organization</span>
+          </div>
+          <div class="emp-radio"></div>
+        </div>
+
+        <div class="emp-opt" data-val="Self-Employed Business" onclick="selectEmp(this)">
+          <div class="emp-icon">🏢</div>
+          <div class="emp-info">
+            <b>Self-Employed Business</b>
+            <span>Proprietor, Trader, Shop Owner, Partnership or Pvt Ltd Company</span>
+          </div>
+          <div class="emp-radio"></div>
+        </div>
+
+        <div class="emp-opt" data-val="Self-Employed Professional" onclick="selectEmp(this)">
+          <div class="emp-icon">🩺</div>
+          <div class="emp-info">
+            <b>Self-Employed Professional</b>
+            <span>Doctor, Chartered Accountant (CA), Architect, Lawyer, Consultant</span>
+          </div>
+          <div class="emp-radio"></div>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" onclick="goStep(3)">Next: Verify Mobile Number →</button>
+      <button type="button" class="btn-outline" onclick="goStep(1)">← Back to EMI Calculator</button>
+    </div>
+  </section>
+
+  <section class="page-step" id="step3">
+    <div class="step-card">
+      <span class="badge-pill" id="s3EmpTag">Salaried</span>
+      <h2>Enter Your Mobile Number</h2>
+      <p class="step-sub">Apna 10-digit mobile number darj karein. Verification ke liye 6-digit OTP bheja jayega.</p>
+
+      <label class="field-lbl" for="mobInput">Mobile Number <b>*</b></label>
+      <div class="mob-box">
+        <span class="mob-cc">+91</span>
+        <input type="tel" id="mobInput" maxlength="10" inputmode="numeric" placeholder="Enter 10-digit mobile number">
+      </div>
+      <div class="err-msg" id="mobErr">Please enter a valid 10-digit Indian mobile number (starting with 6-9).</div>
+
+      <button type="button" class="btn-primary" id="sendOtpBtn" onclick="sendOtp()">Send OTP →</button>
+
+      <div class="otp-panel" id="otpPanel">
+        <div class="otp-hint" id="otpSentMsg"></div>
+        <label class="field-lbl">Enter 6-Digit OTP <b>*</b></label>
+        <div class="otp-digits" id="otpBoxes">
+          <input type="tel" maxlength="1" inputmode="numeric" class="otp-d">
+          <input type="tel" maxlength="1" inputmode="numeric" class="otp-d">
+          <input type="tel" maxlength="1" inputmode="numeric" class="otp-d">
+          <input type="tel" maxlength="1" inputmode="numeric" class="otp-d">
+          <input type="tel" maxlength="1" inputmode="numeric" class="otp-d">
+          <input type="tel" maxlength="1" inputmode="numeric" class="otp-d">
+        </div>
+        <div class="err-msg" id="otpErr">Invalid OTP. Please check the 6-digit code and try again.</div>
+
+        <button type="button" class="btn-primary" onclick="verifyOtp()">Verify OTP &amp; Continue →</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:.78rem;color:var(--mu)">
+          <span id="timerTxt">Resend OTP in 30s</span>
+          <button type="button" id="resendBtn" onclick="sendOtp()" disabled style="border:0;background:none;color:var(--bl);font-weight:700;cursor:pointer">Resend OTP</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn-outline" onclick="goStep(2)">← Change Employment Type</button>
+    </div>
+  </section>
+
+  <section class="page-step" id="step4">
+    <div class="step-card">
+      <span class="badge-pill" id="s4MobTag">✓ OTP Verified</span>
+      <h2>Enter Your PAN Card Number</h2>
+      <p class="step-sub">OTP verify ho chuka hai. Ab apna 10-character PAN card number darj karein.</p>
+
+      <label class="field-lbl" for="panStepInput">PAN Card Number <b>*</b></label>
+      <div class="pan-box">
+        <span class="pan-tag">PAN</span>
+        <input type="text" id="panStepInput" maxlength="10" autocomplete="off" placeholder="ABCDE1234F">
+      </div>
+      <div class="err-msg" id="panErr">Please enter a valid 10-character PAN number (e.g., ABCDE1234F).</div>
+
+      <div class="info-note">
+        Format: Pehle 5 letters (A–Z), phir 4 digits (0–9), aur aakhir mein 1 letter (A–Z).
+      </div>
+
+      <button type="button" class="btn-primary" onclick="submitPanStep()">Continue with PAN →</button>
+      <button type="button" class="btn-outline" onclick="goStep(3)">← Back to Mobile OTP</button>
+    </div>
+  </section>
+
+  <section class="page-step" id="step5">
+    <div class="step-card">
+      <span class="badge-pill" id="s5SummaryTag">✓ Verified</span>
+      <h2>Application Process Overview</h2>
+      <p class="step-sub">Neeche diye gaye sabhi details bharein. Submit karte hi PDF download hogi aur WhatsApp khul jayega.</p>
+
+      <div class="roadmap">
+        <div class="rm-item"><div class="rm-chk">✓</div><div class="rm-txt"><small>STEP 1</small><b>Enter Your Basic Details</b></div></div>
+        <div class="rm-item"><div class="rm-chk">✓</div><div class="rm-txt"><small>STEP 2</small><b>Choose Your Loan Amount &amp; Tenure</b></div></div>
+        <div class="rm-item"><div class="rm-chk">✓</div><div class="rm-txt"><small>STEP 3</small><b>Complete Your Personal Details</b></div></div>
+        <div class="rm-item"><div class="rm-chk">✓</div><div class="rm-txt"><small>STEP 4</small><b>Set Up Your e-Mandate</b></div></div>
+        <div class="rm-item"><div class="rm-chk">✓</div><div class="rm-txt"><small>STEP 5</small><b>Review &amp; Confirm Your Application</b></div></div>
+      </div>
+    </div>
+
+    <form id="finalForm" novalidate>
+      <div class="sec-box">
+        <div class="sec-hd"><span>1</span> Basic &amp; Loan Requirement Details</div>
+        <div class="sec-in g2">
+          <div class="f1">
+            <label class="fl" for="loanProduct">Loan Product Type <b>*</b></label>
+            <select class="fi" id="loanProduct" name="loanProduct" required>
+              <option value="Personal Loan">Personal Loan</option>
+              <option value="Business Loan">Business Loan</option>
+              <option value="Home Loan">Home Loan</option>
+              <option value="Loan Against Property">Loan Against Property</option>
+              <option value="Vehicle Loan">Vehicle Loan</option>
+            </select>
+          </div>
+          <div>
+            <label class="fl" for="appAmt">Loan Amount (₹) <b>*</b></label>
+            <input class="fi" type="text" id="appAmt" name="loanAmount" readonly style="background:var(--subbg);font-weight:700">
+          </div>
+          <div>
+            <label class="fl" for="appTenure">Loan Tenure <b>*</b></label>
+            <input class="fi" type="text" id="appTenure" name="tenure" readonly style="background:var(--subbg);font-weight:700">
+          </div>
+          <div>
+            <label class="fl" for="appRate">Interest Rate (Reducing) <b>*</b></label>
+            <input class="fi" type="text" id="appRate" name="interestRate" value="6.99% p.a. (Reducing Yearly)" readonly style="background:#ecfdf5;color:#065f46;font-weight:700">
+          </div>
+          <div>
+            <label class="fl" for="appEmi">Monthly EMI <b>*</b></label>
+            <input class="fi" type="text" id="appEmi" name="monthlyEMI" readonly style="background:var(--subbg);font-weight:700">
+          </div>
+          <div class="f1">
+            <label class="fl" for="loanPurpose">Purpose of Loan <b>*</b></label>
+            <select class="fi" id="loanPurpose" name="loanPurpose" required>
+              <option value="Personal / Household Expenses">Personal / Household Expenses</option>
+              <option value="Medical Emergency">Medical Emergency</option>
+              <option value="Marriage / Family Function">Marriage / Family Function</option>
+              <option value="Home Renovation">Home Renovation</option>
+              <option value="Business Expansion">Business Expansion</option>
+              <option value="Debt Consolidation">Debt Consolidation</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-box">
+        <div class="sec-hd"><span>2</span> Personal &amp; KYC Details (Aadhaar, Gender, Address)</div>
+        <div class="sec-in g2">
+          <div class="f1">
+            <label class="fl" for="fullName">Full Name (As per PAN &amp; Aadhaar) <b>*</b></label>
+            <input class="fi" type="text" id="fullName" name="fullName" placeholder="Enter Full Name" required>
+          </div>
+          <div>
+            <label class="fl" for="fatherName">Father's / Spouse's Name <b>*</b></label>
+            <input class="fi" type="text" id="fatherName" name="fatherName" placeholder="Father / Spouse Name" required>
+          </div>
+          <div>
+            <label class="fl" for="dob">Date of Birth <b>*</b></label>
+            <input class="fi" type="date" id="dob" name="dob" required>
+          </div>
+          <div class="f1">
+            <label class="fl">Gender <b>*</b></label>
+            <div class="radio-row">
+              <label><input type="radio" name="gender" value="Male" checked required> Male</label>
+              <label><input type="radio" name="gender" value="Female" required> Female</label>
+              <label><input type="radio" name="gender" value="Other" required> Other</label>
+            </div>
+          </div>
+          <div>
+            <label class="fl" for="maritalStatus">Marital Status <b>*</b></label>
+            <select class="fi" id="maritalStatus" name="maritalStatus" required>
+              <option value="Married">Married</option>
+              <option value="Single">Single</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="fl" for="verifiedMob">Verified Mobile <b>*</b></label>
+            <input class="fi" type="tel" id="verifiedMob" name="mobile" readonly style="background:var(--subbg);font-weight:700">
+          </div>
+          <div>
+            <label class="fl" for="verifiedPan">Verified PAN Number <b>*</b></label>
+            <input class="fi" type="text" id="verifiedPan" name="pan" readonly style="background:var(--subbg);font-weight:700">
+          </div>
+          <div>
+            <label class="fl" for="aadhaar">Aadhaar Card Number <b>*</b></label>
+            <input class="fi" type="tel" id="aadhaar" name="aadhaar" maxlength="12" inputmode="numeric" placeholder="12-digit Aadhaar Number" required>
+          </div>
+          <div class="f1">
+            <label class="fl" for="address">Current Residential Address <b>*</b></label>
+            <input class="fi" type="text" id="address" name="address" placeholder="House / Flat No., Building, Street, Area" required>
+          </div>
+          <div>
+            <label class="fl" for="city">City / District <b>*</b></label>
+            <input class="fi" type="text" id="city" name="city" placeholder="City" required>
+          </div>
+          <div>
+            <label class="fl" for="state">State <b>*</b></label>
+            <input class="fi" type="text" id="state" name="state" placeholder="e.g. Bihar, Maharashtra, UP" onblur="window.langSuggest && window.langSuggest(this.value)" required>
+          </div>
+          <div>
+            <label class="fl" for="pincode">PIN Code <b>*</b></label>
+            <input class="fi" type="tel" id="pincode" name="pincode" maxlength="6" inputmode="numeric" placeholder="6-digit PIN" required>
+          </div>
+          <div>
+            <label class="fl" for="residenceType">Residence Type <b>*</b></label>
+            <select class="fi" id="residenceType" name="residenceType" required>
+              <option value="Self / Family Owned">Self / Family Owned</option>
+              <option value="Rented">Rented</option>
+              <option value="Company Provided">Company Provided</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-box">
+        <div class="sec-hd"><span>3</span> Employment &amp; Bank Account (Loan Transfer &amp; e-Mandate)</div>
+        <div class="sec-in g2">
+          <div>
+            <label class="fl" for="empDisplay">Employment Type <b>*</b></label>
+            <input class="fi" type="text" id="empDisplay" name="employmentType" readonly style="background:var(--subbg);font-weight:700">
+          </div>
+          <div>
+            <label class="fl" for="company">Company / Business Name <b>*</b></label>
+            <input class="fi" type="text" id="company" name="companyName" placeholder="Employer / Shop / Firm Name" required>
+          </div>
+          <div>
+            <label class="fl" for="income">Net Monthly Income (₹) <b>*</b></label>
+            <input class="fi" type="number" id="income" name="monthlyIncome" placeholder="e.g. 35000" required>
+          </div>
+          <div>
+            <label class="fl" for="existingEmi">Existing Monthly EMIs (₹)</label>
+            <input class="fi" type="number" id="existingEmi" name="existingEmi" value="0" min="0">
+          </div>
+          <div>
+            <label class="fl" for="bank">Bank Name <b>*</b></label>
+            <input class="fi" type="text" id="bank" name="bankName" placeholder="e.g. SBI, HDFC, ICICI, PNB" required>
+          </div>
+          <div>
+            <label class="fl" for="accType">Account Type <b>*</b></label>
+            <select class="fi" id="accType" name="accountType" required>
+              <option value="Savings Account">Savings Account</option>
+              <option value="Current Account">Current Account</option>
+              <option value="Salary Account">Salary Account</option>
+            </select>
+          </div>
+          <div>
+            <label class="fl" for="accountNo">Bank Account Number <b>*</b></label>
+            <input class="fi" type="tel" id="accountNo" name="accountNo" inputmode="numeric" placeholder="Enter Account Number" required>
+          </div>
+          <div>
+            <label class="fl" for="ifsc">IFSC Code <b>*</b></label>
+            <input class="fi" type="text" id="ifsc" name="ifsc" maxlength="11" style="text-transform:uppercase" placeholder="e.g. SBIN0001234" required>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-box">
+        <div class="sec-hd"><span>4</span> Insurance &amp; Loan Protection Cover</div>
+        <div class="sec-in">
+          <label class="fl" for="insuranceOption">Insurance Cover Preference <b>*</b></label>
+          <select class="fi" id="insuranceOption" name="insuranceOption" required>
+            <option value="Opt-In: Loan Protection &amp; Personal Accident Cover">Opt-In: Loan Protection &amp; Personal Accident Cover</option>
+            <option value="Opt-In: Credit Shield + Health/Life Cover">Opt-In: Credit Shield + Health/Life Cover</option>
+            <option value="Opt-Out: Existing Insurance / Loan Only">Opt-Out: Existing Insurance / Loan Only</option>
+          </select>
+
+          <div class="g2" style="margin-top:6px">
+            <div>
+              <label class="fl" for="nomineeName">Nominee Name</label>
+              <input class="fi" type="text" id="nomineeName" name="nomineeName" placeholder="Nominee Full Name">
+            </div>
+            <div>
+              <label class="fl" for="nomineeRel">Nominee Relation</label>
+              <input class="fi" type="text" id="nomineeRel" name="nomineeRel" placeholder="e.g. Spouse, Mother, Father">
+            </div>
+          </div>
+
+          <div class="ins-box">
+            <h4>Insurance &amp; Benefit Details (Tata Capital Limited)</h4>
+            <ul style="margin:0;padding-left:18px;line-height:1.5">
+              <li><b>Benefit:</b> Direct bank account transfer, transparent 6.99% reducing yearly calculation, and easy monthly EMI via e-Mandate.</li>
+              <li><b>Insurance Detail:</b> Optional insurance/protection cover is kept separate from principal loan amount; coverage, claim eligibility, and policy exclusions apply as per insurer terms.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-box">
+        <div class="sec-hd"><span>5</span> Document Checklist &amp; Upload KYC</div>
+        <div class="sec-in">
+          <table class="ck">
+            <thead>
+              <tr>
+                <th style="width:32%">Applicant Type</th>
+                <th>Mandatory KYC &amp; Income Documents</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Salaried</td>
+                <td>PAN Card, Aadhaar Card, Last 3 Months Salary Slips, 6 Months Bank Statement, Passport Photo</td>
+              </tr>
+              <tr>
+                <td>Self-Employed Business</td>
+                <td>PAN Card, Aadhaar Card, GST / Udyam Certificate, Last 2 Years ITR, 12 Months Current A/C Statement</td>
+              </tr>
+              <tr>
+                <td>Self-Employed Professional</td>
+                <td>PAN Card, Aadhaar Card, Practice / Degree Certificate, Last 2 Years ITR, 6 Months Bank Statement</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="g2" style="margin-top:8px">
+            <div>
+              <label class="fl" for="photoFile">Applicant Passport Photo</label>
+              <input class="fi" type="file" id="photoFile" accept="image/*" onchange="showPv(this,'pvPhoto')">
+              <div class="pv" id="pvPhoto"></div>
+            </div>
+            <div>
+              <label class="fl" for="panFile">PAN Card Photo / PDF</label>
+              <input class="fi" type="file" id="panFile" accept="image/*,.pdf" onchange="showPv(this,'pvPan')">
+              <div class="pv" id="pvPan"></div>
+            </div>
+            <div>
+              <label class="fl" for="aadhaarFile">Aadhaar Card (Front &amp; Back)</label>
+              <input class="fi" type="file" id="aadhaarFile" accept="image/*,.pdf" multiple onchange="showPv(this,'pvAadhaar')">
+              <div class="pv" id="pvAadhaar"></div>
+            </div>
+            <div>
+              <label class="fl" for="incomeFile">Bank Statement / Income Proof</label>
+              <input class="fi" type="file" id="incomeFile" accept="image/*,.pdf" multiple onchange="showPv(this,'pvIncome')">
+              <div class="pv" id="pvIncome"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-box">
+        <div class="sec-hd"><span>6</span> Terms &amp; Conditions, Benefits, Insurance &amp; Contact</div>
+        <div class="sec-in">
+          <div class="tc">
+            <h4>1. Key Benefits – Tata Capital Limited</h4>
+            <ul>
+              <li><strong>6.99% p.a. Reducing Yearly Rate:</strong> Calculated on reducing balance with transparent EMI and total interest breakdown.</li>
+              <li><strong>Direct Loan Transfer:</strong> Disbursed directly into the applicant's verified bank account post-verification.</li>
+              <li><strong>Flexible e-Mandate / NACH:</strong> Automated monthly EMI collection with clear repayment schedule.</li>
+            </ul>
+
+            <h4>2. Insurance Cover &amp; Terms</h4>
+            <ol>
+              <li>Insurance / credit protection cover (if opted) is governed by the terms and conditions of the respective insurance provider and disclosed separately from the loan principal.</li>
+              <li>Where an existing policy or waiver applies, supporting details/documents must be provided as required.</li>
+            </ol>
+
+            <h4>3. General Terms &amp; Conditions</h4>
+            <ol>
+              <li>All KYC (PAN, Aadhaar), income, and bank details submitted must be true and accurate.</li>
+              <li>Loan sanction, interest, and disbursement are subject to credit appraisal and document verification by <strong>Tata Capital Limited</strong>.</li>
+              <li>Registered &amp; Head Office: 11th Floor, Tower A, Peninsula Business Park, Ganpatrao Kadam Marg, Lower Parel, Mumbai – 400013, Maharashtra, India | CIN: U65990MH1991PLC060670.</li>
+            </ol>
+          </div>
+
+          <label style="font-size:.8rem;display:flex;gap:8px;align-items:flex-start;margin:10px 0 4px">
+            <input type="checkbox" id="consent" required style="margin-top:3px">
+            <span>I have read and agree to all Terms &amp; Conditions, Insurance &amp; Benefit details of <strong>Tata Capital Limited</strong> and confirm submission. <b>*</b></span>
+          </label>
+          <button type="submit" class="btn-primary">Apply &amp; Open WhatsApp →</button>
+        </div>
+      </div>
+    </form>
+
+    <button type="button" class="btn-outline" onclick="goStep(4)">← Back to PAN Card Number</button>
+  </section>
+
+  <section class="page-step" id="step6">
+    <div class="step-card">
+      <span class="badge-pill" style="background:#dcfce7;color:#15803d">✓ Application Submitted • WhatsApp Ready</span>
+      <h2>WhatsApp Par Bhejein</h2>
+      <p class="step-sub">Aapki application PDF download ho chuki hai. WhatsApp khul gaya hai (ya neeche button dabayein)—bas <b>Send</b> kar dein aur PDF attach kar dein.</p>
+
+      <div class="wa-notice">
+        <b>PDF File:</b> <span id="pdfFileName">TataCapital_Application.pdf</span><br>
+        WhatsApp mein detail message taiyaar hai. <b>📎 Attach → Document</b> se downloaded PDF file chun kar <b>Send</b> daba dein.
+      </div>
+
+      <table class="review-tbl" id="reviewTable"></table>
+
+      <a href="#" target="_blank" rel="noopener" class="btn-primary btn-wa" id="waSendBtn">📲 WhatsApp Par Jaayein &amp; Send Karein (8351926350)</a>
+      <button type="button" class="btn-primary" id="pdfBtn">📄 Application PDF Dobara Download Karein</button>
+      <button type="button" class="btn-outline" onclick="goStep(5)">← Details Mein Badlav Karein</button>
+    </div>
+  </section>
+</div>
+
+<footer class="fo">
+  <div class="wrap" style="padding-bottom:0">
+    <strong>TATA CAPITAL LIMITED</strong> (CIN: U65990MH1991PLC060670)<br>
+    <b>Registered &amp; Head Office:</b> 11th Floor, Tower A, Peninsula Business Park, Ganpatrao Kadam Marg, Lower Parel, Mumbai – 400013, Maharashtra, India.<br>
+    <span style="display:block;margin-top:6px">
+      📞 Desk / WhatsApp: <a href="tel:+918351926350">8351926350</a> &nbsp;|&nbsp;
+      Retail Care: <a href="tel:18602676060">1860 267 6060</a> &nbsp;|&nbsp;
+      <a href="javascript:void(0)" onclick="openModal('contactModal')" style="color:var(--bl);font-weight:700">Full Contact Details</a>
+    </span>
+  </div>
+</footer>
+
+<button type="button" class="fab-acc" onclick="toggleDarkMode()" title="Toggle Dark / Light Mode">🌓</button>
+
+<div class="chat-box" id="chatBox">
+  <div class="chat-hd">
+    <span>Tata Capital Live Chat Support</span>
+    <button type="button" onclick="toggleChat()" style="background:none;border:0;color:#fff;font-weight:700;cursor:pointer">✕</button>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div class="chat-msg">Namaste! 👋 <b>Tata Capital Limited</b> mein aapka swagat hai. Apna message likhein aur seedha WhatsApp par chat karein.</div>
+  </div>
+  <div class="chat-ft">
+    <input type="text" id="chatInput" placeholder="Apna message likhein...">
+    <button type="button" onclick="sendChatWa()">Send</button>
+  </div>
+</div>
+
+<button type="button" class="fab-chat" onclick="toggleChat()">Chat ^</button>
+<button type="button" class="sticky-cta" id="stickyBtn" onclick="goStep(2)">Get Instant Personal Loan</button>
+
+<script>
+(function(){
+  var unit = 'Yr';
+  var selectedEmployment = 'Salaried';
+  var generatedOtp = '';
+  var mobileVerified = false;
+  var panVerified = false;
+  var otpTimer = null;
+  var latestData = null;
+
+  window.toggleDotsMenu = function(ev){
+    if(ev) ev.stopPropagation();
+    document.getElementById('dotsMenu').classList.toggle('open');
+  };
+  window.closeDotsMenu = function(){
+    document.getElementById('dotsMenu').classList.remove('open');
+  };
+  document.addEventListener('click', function(ev){
+    var m = document.getElementById('dotsMenu');
+    var b = document.getElementById('dotsBtn');
+    if(m && m.classList.contains('open') && !m.contains(ev.target) && ev.target !== b){
+      m.classList.remove('open');
+    }
+  });
+
+  window.openModal = function(id){
+    document.getElementById(id).classList.add('open');
+  };
+  window.closeModal = function(id){
+    document.getElementById(id).classList.remove('open');
+  };
+
+  window.toggleDarkMode = function(){
+    var isDark = document.documentElement.classList.toggle('dark');
+    document.getElementById('dmBtn').textContent = isDark ? '☀️ Light' : '🌙 Dark';
+    try{ localStorage.setItem('tc_dark', isDark ? '1' : '0'); }catch(e){}
+  };
+  try{
+    if(localStorage.getItem('tc_dark') === '1'){
+      document.documentElement.classList.add('dark');
+      document.getElementById('dmBtn').textContent = '☀️ Light';
+    }
+  }catch(e){}
+
+  window.toggleChat = function(){
+    document.getElementById('chatBox').classList.toggle('open');
+  };
+  window.sendChatWa = function(){
+    var inp = document.getElementById('chatInput');
+    var msg = inp.value.trim();
+    if(!msg) return;
+    var url = 'https://wa.me/' + window.APP_CONFIG.ADMIN_WHATSAPP + '?text=' + encodeURIComponent('Hello Tata Capital Support, ' + msg);
+    window.open(url, '_blank', 'noopener');
+    inp.value = '';
+  };
+
+  function parseAmt(str){
+    var num = parseFloat(String(str || '').replace(/[^0-9.]/g, ''));
+    return isNaN(num) ? 0 : num;
+  }
+  function fmtNum(n){
+    return Math.round(n).toLocaleString('en-IN');
+  }
+
+  window.toggleOverview = function(){
+    var dr = document.getElementById('ovDrawer');
+    var ar = document.getElementById('ovArrow');
+    var isOpen = dr.classList.toggle('open');
+    ar.textContent = isOpen ? '⌃' : '⌄';
+  };
+
+  window.toggleAmort = function(){
+    var sc = document.getElementById('amScroll');
+    var ar = document.getElementById('amArrow');
+    var isOpen = sc.classList.toggle('open');
+    ar.textContent = isOpen ? '⌃' : '⌄';
+  };
+
+  window.setUnit = function(u){
+    unit = u;
+    document.getElementById('btnYr').classList.toggle('on', u === 'Yr');
+    document.getElementById('btnMo').classList.toggle('on', u === 'Mo');
+    calc();
+  };
+
+  function calc(){
+    var P = parseAmt(document.getElementById('amtInput').value);
+    var tVal = parseFloat(document.getElementById('tenInput').value) || 0;
+    var annualR = parseFloat(document.getElementById('rateInput').value) || 0;
+    var N = unit === 'Yr' ? Math.round(tVal * 12) : Math.round(tVal);
+
+    if(P <= 0 || N <= 0 || annualR <= 0){
+      document.getElementById('emiOut').textContent = '₹ 0';
+      return;
+    }
+    var r = (annualR / 12) / 100;
+    var emi = (P * r * Math.pow(1 + r, N)) / (Math.pow(1 + r, N) - 1);
+    var total = emi * N;
+    var interest = total - P;
+
+    document.getElementById('emiOut').textContent = '₹ ' + fmtNum(emi);
+    document.getElementById('intOut').textContent = '₹ ' + fmtNum(interest);
+    document.getElementById('totOut').textContent = '₹ ' + fmtNum(total);
+    document.getElementById('s2LoanTag').textContent = '₹ ' + fmtNum(P) + ' (' + tVal + ' ' + unit + ' @ ' + annualR + '%)';
+
+    document.getElementById('appAmt').value = '₹ ' + fmtNum(P);
+    document.getElementById('appTenure').value = tVal + ' ' + (unit === 'Yr' ? 'Years (' + N + ' Months)' : 'Months');
+    document.getElementById('appRate').value = annualR + '% p.a. (Reducing Yearly)';
+    document.getElementById('appEmi').value = '₹ ' + fmtNum(emi);
+
+    var bal = P;
+    var rows = [];
+    var limit = Math.min(N, 240);
+    for(var m = 1; m <= limit; m++){
+      var intM = bal * r;
+      var prinM = emi - intM;
+      bal = Math.max(0, bal - prinM);
+      rows.push(
+        '<tr><td>' + m + '</td><td>₹' + fmtNum(emi) + '</td><td>₹' + fmtNum(prinM) + '</td><td>₹' + fmtNum(intM) + '</td><td>₹' + fmtNum(bal) + '</td></tr>'
+      );
+    }
+    document.getElementById('amBody').innerHTML = rows.join('');
+  }
+
+  var amtEl = document.getElementById('amtInput');
+  amtEl.addEventListener('blur', function(){
+    var v = parseAmt(this.value);
+    if(v > 0) this.value = fmtNum(v);
+    calc();
+  });
+  amtEl.addEventListener('input', calc);
+  document.getElementById('tenInput').addEventListener('input', calc);
+  document.getElementById('rateInput').addEventListener('input', calc);
+  calc();
+
+  window.selectEmp = function(el){
+    document.querySelectorAll('.emp-opt').forEach(function(item){
+      item.classList.remove('selected');
+    });
+    el.classList.add('selected');
+    selectedEmployment = el.getAttribute('data-val');
+    document.getElementById('s3EmpTag').textContent = selectedEmployment;
+    document.getElementById('empDisplay').value = selectedEmployment;
+  };
+  document.getElementById('empDisplay').value = selectedEmployment;
+
+  var otpInputs = Array.from(document.querySelectorAll('.otp-d'));
+  otpInputs.forEach(function(inp, idx){
+    inp.addEventListener('input', function(){
+      this.value = this.value.replace(/\D/g, '').slice(0, 1);
+      if(this.value && idx < otpInputs.length - 1){
+        otpInputs[idx + 1].focus();
+      }
+    });
+    inp.addEventListener('keydown', function(e){
+      if(e.key === 'Backspace' && !this.value && idx > 0){
+        otpInputs[idx - 1].focus();
+      }
+    });
+  });
+
+  window.sendOtp = function(){
+    var mob = document.getElementById('mobInput').value.replace(/\D/g, '');
+    var mobErr = document.getElementById('mobErr');
+    if(!/^[6-9]\d{9}$/.test(mob)){
+      mobErr.style.display = 'block';
+      document.getElementById('mobInput').focus();
+      return;
+    }
+    mobErr.style.display = 'none';
+    generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
+
+    document.getElementById('otpPanel').style.display = 'block';
+    document.getElementById('otpErr').style.display = 'none';
+    document.getElementById('otpSentMsg').innerHTML =
+      'OTP sent to <b>+91 ' + mob + '</b>. (Verification OTP: <b>' + generatedOtp + '</b>)';
+
+    otpInputs.forEach(function(i){ i.value = ''; });
+    otpInputs[0].focus();
+
+    var sec = 30;
+    var resendBtn = document.getElementById('resendBtn');
+    var timerTxt = document.getElementById('timerTxt');
+    resendBtn.disabled = true;
+    clearInterval(otpTimer);
+    timerTxt.textContent = 'Resend OTP in ' + sec + 's';
+    otpTimer = setInterval(function(){
+      sec--;
+      if(sec <= 0){
+        clearInterval(otpTimer);
+        timerTxt.textContent = 'Didn’t receive OTP?';
+        resendBtn.disabled = false;
+      } else {
+        timerTxt.textContent = 'Resend OTP in ' + sec + 's';
+      }
+    }, 1000);
+  };
+
+  window.verifyOtp = function(){
+    var entered = otpInputs.map(function(i){ return i.value; }).join('');
+    var otpErr = document.getElementById('otpErr');
+    if(entered.length !== 6 || entered !== generatedOtp){
+      otpErr.style.display = 'block';
+      return;
+    }
+    otpErr.style.display = 'none';
+    mobileVerified = true;
+    var mob = document.getElementById('mobInput').value.replace(/\D/g, '');
+    document.getElementById('verifiedMob').value = mob;
+    document.getElementById('s4MobTag').textContent = '✓ +91 ' + mob + ' Verified • ' + selectedEmployment;
+    goStep(4);
+  };
+
+  var panInp = document.getElementById('panStepInput');
+  panInp.addEventListener('input', function(){
+    this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10);
+  });
+
+  window.submitPanStep = function(){
+    var panVal = panInp.value.trim().toUpperCase();
+    var panErr = document.getElementById('panErr');
+    if(!/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(panVal)){
+      panErr.style.display = 'block';
+      panInp.focus();
+      return;
+    }
+    panErr.style.display = 'none';
+    panVerified = true;
+    var mob = document.getElementById('mobInput').value.replace(/\D/g, '');
+    document.getElementById('verifiedPan').value = panVal;
+    document.getElementById('empDisplay').value = selectedEmployment;
+    document.getElementById('s5SummaryTag').textContent = '✓ +91 ' + mob + ' • PAN: ' + panVal + ' • ' + selectedEmployment;
+    goStep(5);
+  };
+
+  window.goStep = function(n){
+    if(n === 4 && !mobileVerified){ goStep(3); return; }
+    if((n === 5 || n === 6) && (!mobileVerified || !panVerified)){
+      goStep(!mobileVerified ? 3 : 4);
+      return;
+    }
+    if(n === 6 && !latestData){ goStep(5); return; }
+
+    [1,2,3,4,5,6].forEach(function(i){
+      document.getElementById('step' + i).classList.toggle('active', i === n);
+      var p = document.getElementById('pill' + i);
+      p.classList.toggle('active', i === n);
+      p.classList.toggle('done', i < n);
+    });
+
+    var sticky = document.getElementById('stickyBtn');
+    if(n === 1){
+      sticky.textContent = 'Get Instant Personal Loan';
+      sticky.onclick = function(){ goStep(2); };
+    } else if(n === 2){
+      sticky.textContent = 'Next: Verify Mobile Number →';
+      sticky.onclick = function(){ goStep(3); };
+    } else if(n === 3){
+      sticky.textContent = 'Verify OTP & Proceed →';
+      sticky.onclick = function(){
+        if(document.getElementById('otpPanel').style.display === 'block') verifyOtp();
+        else sendOtp();
+      };
+    } else if(n === 4){
+      sticky.textContent = 'Continue with PAN →';
+      sticky.onclick = function(){ submitPanStep(); };
+    } else if(n === 5){
+      sticky.textContent = 'Apply & Open WhatsApp →';
+      sticky.onclick = function(){ document.getElementById('finalForm').requestSubmit(); };
+    } else {
+      sticky.textContent = '📲 WhatsApp Par Bhejein';
+      sticky.onclick = function(){ document.getElementById('waSendBtn').click(); };
+    }
+    window.scrollTo({top:0, behavior:'smooth'});
+  };
+
+  window.showPv = function(input, boxId){
+    var box = document.getElementById(boxId);
+    box.innerHTML = '';
+    if(!input.files) return;
+    Array.from(input.files).forEach(function(f){
+      if(f.type.startsWith('image/')){
+        var r = new FileReader();
+        r.onload = function(ev){
+          var im = document.createElement('img');
+          im.src = ev.target.result;
+          box.appendChild(im);
+        };
+        r.readAsDataURL(f);
+      } else {
+        var d = document.createElement('div');
+        d.style.fontSize = '.75rem';
+        d.textContent = '📄 ' + f.name;
+        box.appendChild(d);
+      }
+    });
+  };
+
+  function createApplicationPDF(data, autoDownload){
+    if(!window.jspdf) return '';
+    var doc = new window.jspdf.jsPDF();
+
+    doc.setFillColor(0, 70, 173);
+    doc.rect(0, 0, 210, 26, 'F');
+    doc.setFillColor(199, 212, 0);
+    doc.rect(0, 26, 210, 3.5, 'F');
+
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(15);
+    doc.setFont('helvetica', 'bold');
+    doc.text('TATA CAPITAL LIMITED', 14, 12);
+    doc.setFontSize(7.8);
+    doc.setFont('helvetica', 'normal');
+    doc.text('Regd. & Head Office: 11th Floor, Tower A, Peninsula Business Park, Ganpatrao Kadam Marg, Lower Parel, Mumbai - 400013 | CIN: U65990MH1991PLC060670', 14, 19);
+
+    doc.setTextColor(20, 30, 45);
+    doc.setFontSize(11);
+    doc.setFont('helvetica', 'bold');
+    doc.text('LOAN APPLICATION & DISBURSEMENT SUMMARY', 14, 38);
+    doc.setFontSize(8.5);
+    doc.setFont('helvetica', 'normal');
+    doc.text('Application Ref: ' + data.referenceId + '   |   Date: ' + data.submittedAt, 14, 43);
+
+    var clean = function(s){ return String(s || '-').replace(/₹/g, 'Rs.'); };
+
+    doc.autoTable({
+      startY: 47,
+      head: [['Application Parameter', 'Verified Customer Details']],
+      body: [
+        ['Loan Product & Purpose', clean(data.loanProduct) + ' (' + clean(data.loanPurpose) + ')'],
+        ['Sanction / Requested Amount', clean(data.loanAmount)],
+        ['Tenure & Interest Rate', clean(data.tenure) + ' @ ' + clean(data.interestRate)],
+        ['Monthly EMI & Total Interest', clean(data.monthlyEMI) + ' / Month   |   Total Interest: ' + clean(data.totalInterest)],
+        ['Total Payable Amount', clean(data.totalPayable)],
+        ['Insurance & Nominee', clean(data.insuranceOption) + ' | Nominee: ' + clean(data.nomineeName) + ' (' + clean(data.nomineeRel) + ')'],
+        ['Full Name (As per PAN)', clean(data.fullName)],
+        ['Father / Spouse Name', clean(data.fatherName)],
+        ['Date of Birth & Gender', clean(data.dob) + '   |   Gender: ' + clean(data.gender) + ' (' + clean(data.maritalStatus) + ')'],
+        ['Verified Mobile', '+91 ' + clean(data.mobile)],
+        ['PAN Card Number', clean(data.pan)],
+        ['Aadhaar Card Number', '[Aadhaar Redacted]'],
+        ['Residential Address', clean(data.address) + ', ' + clean(data.city) + ', ' + clean(data.state) + ' - ' + clean(data.pincode) + ' (' + clean(data.residenceType) + ')'],
+        ['Employment & Firm', clean(data.employmentType) + '   |   ' + clean(data.companyName)],
+        ['Net Monthly Income / Existing EMI', 'Rs. ' + clean(data.monthlyIncome) + '   |   Existing EMI: Rs. ' + clean(data.existingEmi || '0')],
+        ['Bank Name & Account Type', clean(data.bankName) + ' (' + clean(data.accountType) + ')'],
+        ['Bank Account No. & IFSC', 'A/C: ' + clean(data.accountNo) + '   |   IFSC: ' + clean(data.ifsc)]
+      ],
+      theme: 'grid',
+      headStyles: {fillColor: [0, 70, 173], textColor: 255, fontSize: 9},
+      styles: {fontSize: 8.3, cellPadding: 2.3}
+    });
+
+    var y = doc.lastAutoTable.finalY + 8;
+    doc.setFontSize(8);
+    doc.setTextColor(70, 80, 95);
+    doc.text('Terms & Insurance Note: Customer has verified mobile via OTP and authorized Tata Capital Limited for KYC verification, e-Mandate setup,', 14, y);
+    doc.text('optional insurance cover terms, and direct loan transfer to the bank account above at 6.99% p.a. (Reducing Yearly) interest rate.', 14, y + 4.5);
+    doc.setFont('helvetica', 'bold');
+    doc.setTextColor(0, 70, 173);
+    doc.text('Tata Capital Limited | Head Office: Lower Parel, Mumbai - 400013 | Desk / WhatsApp: 8351926350 | Care: 1860 267 6060', 14, y + 11);
+
+    var fileName = data.referenceId + '_' + (data.fullName || 'Customer').replace(/\s+/g, '_') + '_TataCapital.pdf';
+    if(autoDownload){
+      doc.save(fileName);
+    }
+    return fileName;
+  }
+
+  document.getElementById('finalForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!this.checkValidity()){
+      this.reportValidity();
+      return;
+    }
+
+    var aadhaarVal = document.getElementById('aadhaar').value.replace(/\D/g, '');
+    if(!/^\d{12}$/.test(aadhaarVal)){
+      alert('Please enter a valid 12-digit Aadhaar Card number.');
+      document.getElementById('aadhaar').focus();
+      return;
+    }
+
+    var fd = new FormData(this);
+    var obj = {
+      company: 'Tata Capital Limited',
+      headOffice: '11th Floor, Tower A, Peninsula Business Park, Ganpatrao Kadam Marg, Lower Parel, Mumbai - 400013, Maharashtra',
+      referenceId: 'TCL-' + Date.now().toString().slice(-8),
+      submittedAt: new Date().toLocaleString('en-IN'),
+      totalInterest: document.getElementById('intOut').textContent,
+      totalPayable: document.getElementById('totOut').textContent
+    };
+    fd.forEach(function(v, k){
+      if(!(v instanceof File)) obj[k] = v;
+    });
+    latestData = obj;
+
+    var tbl = document.getElementById('reviewTable');
+    tbl.innerHTML = [
+      ['Application ID', obj.referenceId],
+      ['Applicant Name', obj.fullName],
+      ['Gender / DOB', obj.gender + ' / ' + obj.dob],
+      ['Mobile (OTP Verified)', '+91 ' + obj.mobile],
+      ['PAN / Aadhaar', obj.pan + ' / [Provided]'],
+      ['Employment / Income', obj.employmentType + ' (₹' + obj.monthlyIncome + '/mo)'],
+      ['Loan Amount & Tenure', obj.loanAmount + ' • ' + obj.tenure],
+      ['Interest Rate', obj.interestRate],
+      ['Monthly EMI', obj.monthlyEMI],
+      ['Insurance Cover', obj.insuranceOption],
+      ['Disbursement Bank A/C', obj.bankName + ' • ' + obj.accountNo + ' (' + obj.ifsc + ')']
+    ].map(function(r){
+      return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>';
+    }).join('');
+
+    var fname = createApplicationPDF(obj, true);
+    document.getElementById('pdfFileName').textContent = fname;
+
+    var waText =
+      'TATA CAPITAL LIMITED – LOAN APPLICATION
+' +
+      'Ref ID: ' + obj.referenceId + '
+' +
+      'Name: ' + obj.fullName + ' (' + obj.gender + ', DOB: ' + obj.dob + ')
+' +
+      'Mobile: +91 ' + obj.mobile + ' (OTP Verified)
+' +
+      'PAN: ' + obj.pan + '
+' +
+      'Aadhaar: [Provided]
+' +
+      'Address: ' + obj.address + ', ' + obj.city + ', ' + obj.state + ' - ' + obj.pincode + '
+' +
+      'Employment: ' + obj.employmentType + ' (' + obj.companyName + ', Income: ₹' + obj.monthlyIncome + ')
+' +
+      'Insurance: ' + obj.insuranceOption + '
+' +
+      'Nominee: ' + (obj.nomineeName || '-') + ' (' + (obj.nomineeRel || '-') + ')
+' +
+      '-----------------------------
+' +
+      'Loan Product: ' + obj.loanProduct + '
+' +
+      'Loan Amount: ' + obj.loanAmount + '
+' +
+      'Tenure: ' + obj.tenure + '
+' +
+      'Interest Rate: ' + obj.interestRate + '
+' +
+      'Monthly EMI: ' + obj.monthlyEMI + '
+' +
+      '-----------------------------
+' +
+      'Bank: ' + obj.bankName + ' (' + obj.accountType + ')
+' +
+      'A/C No: ' + obj.accountNo + '
+' +
+      'IFSC: ' + obj.ifsc + '
+' +
+      '(PDF downloaded – attaching PDF & KYC docs)';
+
+    var waUrl = 'https://wa.me/' + window.APP_CONFIG.ADMIN_WHATSAPP + '?text=' + encodeURIComponent(waText);
+    document.getElementById('waSendBtn').href = waUrl;
+
+    goStep(6);
+
+    if(window.APP_CONFIG && window.APP_CONFIG.AUTO_OPEN_WHATSAPP_ON_SUBMIT){
+      setTimeout(function(){
+        window.open(waUrl, '_blank', 'noopener');
+      }, 650);
+    }
+  });
+
+  document.getElementById('pdfBtn').addEventListener('click', function(){
+    if(latestData) createApplicationPDF(latestData, true);
+  });
+})();
+</script>
+</body>
+</html>
